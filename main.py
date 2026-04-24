@@ -31,9 +31,6 @@ class TestUrbanRoutes:
         self.page.enter_locations(data.ADDRESS_FROM, data.ADDRESS_TO)
         assert self.page.get_from_location() == data.ADDRESS_FROM
         assert self.page.get_to_location() == data.ADDRESS_TO
-        time.sleep(10)
-        # Adicionar em S8
-        #pass
     
     def test_select_plan(self):
         # Adicionar em S8
