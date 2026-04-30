@@ -20,21 +20,22 @@ class TestUrbanRoutes:
             print("Conectado ao servidor Urban Routes")
         else:
             print("Não foi possível conectar ao Urban Routes. Verifique se o servidor está ligado e ainda em execução.")
-    def setup_method(self):
-        self.driver.get(data.URBAN_ROUTES_URL)
-        self.page = UrbanRoutesPage(self.driver)
-
 
 
 
     def test_set_route(self):
-        self.page.enter_locations(data.ADDRESS_FROM, data.ADDRESS_TO)
+
         assert self.page.get_from_location() == data.ADDRESS_FROM
         assert self.page.get_to_location() == data.ADDRESS_TO
-    
+
     def test_select_plan(self):
-        # Adicionar em S8
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.enter_locations(data.ADDRESS_FROM, data.ADDRESS_TO)
+        routes_page.click_taxi_option()
+        routes_page.click_comfort_icon()
+        assert routes_page.click_comfort_active()
+
     
     def test_fill_phone_number(self):
         # Adicionar em S8
@@ -53,7 +54,8 @@ class TestUrbanRoutes:
         pass
     
     def test_order_2_ice_creams(self):
-        for i in range(2):
+        order_ice_cream = 2
+        for count in range(order_ice_cream):
             # Adicionar em S8
             pass
     
