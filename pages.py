@@ -25,6 +25,7 @@ class UrbanRoutesPage:
         NEXT_BUTTON = (By.XPATH, '//*[@id="root"]/div/div[1]/div[2]/div[1]/form/div[2]/button')
         CODE_FIELD = (By.XPATH, '//*[@id="code"]')
         CONFIRM_BUTTON = (By.XPATH, '//*[@id="root"]/div/div[1]/div[2]/div[2]/form/div[2]/button[1]')
+        NUMBER_FINISH = (By.CSS_SELECTOR, '.np-text')
 
         # CARTÃO
         ADD_CARD_BUTTON = (By.CLASS_NAME, "pp-plus-container")
@@ -97,22 +98,33 @@ class UrbanRoutesPage:
                 except:
                         return False
 
-        def fill_phone_number(self):
-                self._click(self.ADD_PHONE)
-                self._type(self.PHONE_FIELD, data.PHONE_NUMBER)
+        def fill_phone_number(self, phone):
+                self.driver.find_element(*self.ADD_PHONE).click()
+                self.driver.find_element(*self.PHONE_FIELD).send_keys(phone)
+                self.driver.find_element(*self.NEXT_BUTTON).click()
+
+
+                code = retrieve_phone_code(self.driver)
+                code_input = WebDriverWait(self.driver, 10).until(
+                        EC.visibility_of_element_located(self.CODE_FIELD)
+                )
+                code_input.clear()
+                code_input.send_keys(code)
+                self.driver.find_element(*self.CONFIRM_BUTTON).click()
+
 
 
         def fill_phone_code(self):
-                self._click(self.NEXT_BUTTON)
-                code = retrieve_phone_code(self.driver)
-                self._type(self.CODE_FIELD, code)
-                self._click(self.CONFIRM_BUTTON)
+                number = WebDriverWait(self.driver, 10).until(
+                        EC.visibility_of_element_located(self.NUMBER_FINISH)
+                )
+                return number.text
 
         def fill_card(self, number, code):
-                self._click(self.ADD_CARD_BUTTON)
-                self._type(self.CARD_NUMBER, number)
-                self._type(self.CARD_CODE, code)
-                self._click(self.ADD_BUTTON)
+                self.driver.find_element(*self.ADD_CARD_BUTTON).click()
+                self.driver.find_element(*self.CARD_NUMBER).send_keys(number)
+                self.driver.find_element(*self.CARD_CODE).send_keys(code)
+                self.driver.find_element(*self.ADD_BUTTON).click()
 
         def comment_for_driver(self):
                 self._type(self.COMMENT_FIELD, text)
