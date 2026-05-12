@@ -28,16 +28,20 @@ class UrbanRoutesPage:
         NUMBER_FINISH = (By.CSS_SELECTOR, '.np-text')
 
         # CARTÃO
-        ADD_CARD_BUTTON = (By.CLASS_NAME, "pp-plus-container")
-        CARD_NUMBER = (By.ID, "number")
-        CARD_CODE = (By.XPATH, '//*[@id="code"]')
-        ADD_BUTTON = (By.XPATH, '//*[@id="root"]/div/div[2]/div[2]/div[2]/form/div[3]/button[1]')
+        ADD_PAYMENT_METHOD = (By.CSS_SELECTOR, '.pp-button.filled')
+        ADD_CARD = (By.CSS_SELECTOR, '.pp-plus')
+        NUMBER_CARD = (By.ID, 'number')
+        CODE_CARD = (By.CSS_SELECTOR, 'input.card-input#code')
+        ADD_FINISH_CARD = (By.XPATH, '//button[contains(text(),"Adicionar")]')
+        CLOSE_BUTTON_CARD = (By.CSS_SELECTOR, '.payment-picker.open .close-button')
+        CONFIRM_CARD = (By.CSS_SELECTOR, '.pp-value-text')
 
         # COMENTÁRIO
         COMMENT_FIELD = (By.ID, "comment")
 
         # COBERTOR
-        BLANKET_OPTION = (By.XPATH, '//*[@id="root"]/div/div[3]/div[3]/div[2]/div[2]/div[4]/div[2]/div[1]/div/div[2]/div/span')
+        BLANKET_OPTION = (By.XPATH, "//div[contains(text(), 'Cobertor e lençóis')]/following-sibling::div[1]/div/span")
+        BLANKET_OPTION_INPUT = (By.XPATH, "//div[contains(text(), 'Cobertor e lençóis')]/following-sibling::div[1]/div/input")
 
         # SORVETE
         ICE_CREAM_PLUS = (By.XPATH, '//*[@id="root"]/div/div[3]/div[3]/div[2]/div[2]/div[4]/div[2]/div[3]/div/div[2]/div[1]/div)')
@@ -121,16 +125,32 @@ class UrbanRoutesPage:
                 return number.text
 
         def fill_card(self, number, code):
-                self.driver.find_element(*self.ADD_CARD_BUTTON).click()
-                self.driver.find_element(*self.CARD_NUMBER).send_keys(number)
-                self.driver.find_element(*self.CARD_CODE).send_keys(code)
-                self.driver.find_element(*self.ADD_BUTTON).click()
+                self.driver.find_element(*self.ADD_PAYMENT_METHOD).click()
+                time.sleep(1)
+                self.driver.find_element(*self.ADD_CARD).click()
+                time.sleep(1)
+                self.driver.find_element(*self.NUMBER_CARD).send_keys(number)
+                time.sleep(1)
+                self.driver.find_element(*self.CODE_CARD).send_keys(code)
+                time.sleep(1)
+                self.driver.find_element(*self.ADD_FINISH_CARD).click()
+                self.driver.find_element(*self.CLOSE_BUTTON_CARD).click()
 
-        def comment_for_driver(self):
+        def add_card_confirm(self):
+                return self.driver.find_element(*self.CONFIRM_CARD).text
+
+
+        def comment_for_driver(self, text):
                 self._type(self.COMMENT_FIELD, text)
+
+        def get_driver_comment(self):
+                return self._get_value(self.COMMENT_FIELD)
 
         def order_blanket_and_handkerchiefs(self):
                 self._click(self.BLANKET_OPTION)
+
+        def is_blanket_and_handkerchiefs_selected(self):
+                return self.driver.find_element(*self.BLANKET_OPTION_INPUT).is_selected()
 
         def order_2_ice_creams(self):
                 btn = self.wait.until(EC.element_to_be_clickable(self.ICE_CREAM_PLUS))
