@@ -44,7 +44,7 @@ class UrbanRoutesPage:
         BLANKET_OPTION_INPUT = (By.XPATH, "//div[contains(text(), 'Cobertor e lençóis')]/following-sibling::div[1]/div/input")
 
         # SORVETE
-        ICE_CREAM_PLUS = (By.XPATH, '//*[@id="root"]/div/div[3]/div[3]/div[2]/div[2]/div[4]/div[2]/div[3]/div/div[2]/div[1]/div)')
+        ICE_CREAM_PLUS = (By.XPATH, '//*[@id="root"]/div/div[3]/div[3]/div[2]/div[2]/div[4]/div[2]/div[3]/div/div[1]')
 
         ORDER_BUTTON = (By.XPATH, '//*[@id="root"]/div/div[3]/div[4]/button')
         SEARCH_MODAL = (By.XPATH, '//*[@id="root"]/div/div[5]')
@@ -152,10 +152,14 @@ class UrbanRoutesPage:
         def is_blanket_and_handkerchiefs_selected(self):
                 return self.driver.find_element(*self.BLANKET_OPTION_INPUT).is_selected()
 
-        def order_2_ice_creams(self):
-                btn = self.wait.until(EC.element_to_be_clickable(self.ICE_CREAM_PLUS))
-                self.driver.execute_script("arguments[0].scrollIntoView(true);", btn)
-                btn.click()
+        def add_ice_cream(self, amount: int):
+                option_add_controls = self.driver.find_elements(*self.add_enumerable_option)
+                self.driver.execute_script("arguments[0].scrollIntoView();", option_add_controls[0])
+                for count in range(amount):
+                        option_add_controls[0].click()
+
+        def get_amount_of_ice_cream(self):
+                return int(self.driver.find_elements(*self.amount_of_enumerable_option)[0].text)
 
         def car_search_model_appears(self):
                 self._click(self.ORDER_BUTTON)

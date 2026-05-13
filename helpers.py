@@ -1,7 +1,7 @@
 def retrieve_phone_code(driver) -> str:
-    """Este código recupera o número de confirmação do telefone e o retorna como uma string.
-    Use-o quando o aplicativo espera o código de confirmação para passá-lo para seus testes.
-    O código de confirmação do telefone só pode ser obtido após ser solicitado no aplicativo."""
+    """This code retrieves phone confirmation number and returns it as a string.
+    Use it when application waits for the confirmation code to pass it into your tests.
+    The phone confirmation code can only be obtained after it was requested in application."""
 
     import json
     import time
@@ -20,14 +20,15 @@ def retrieve_phone_code(driver) -> str:
             time.sleep(1)
             continue
         if not code:
-            raise Exception("Nenhum código de confirmação de telefone encontrado.\n"
-                            "Use retrieve_phone_code somente depois que o código for solicitado em seu aplicativo.")
+            raise Exception("No phone confirmation code found.\n"
+                            "Please use retrieve_phone_code only after the code was requested in your application.")
         return code
 
-# Verifica se o Routes está ativo e funcionando. Não mude
+
+# Checks if Routes is up and running. Do not change
 def is_url_reachable(url):
-    """Verifique se a URL pode ser acessada. Passe a URL do Urban Routes como parâmetro.
-    Se puder ser alcançada, retorna True (verdadeiro), caso contrário, retorna False (falso)"""
+    """Check if the URL can be reached. Pass the URL for Urban Routes as a parameter.
+    If it can be reached, it returns True, otherwise it returns False"""
 
     import ssl
     import urllib.request
@@ -38,7 +39,7 @@ def is_url_reachable(url):
         ssl_ctx.verify_mode = ssl.CERT_NONE
 
         with urllib.request.urlopen(url, context=ssl_ctx) as response:
-            # print("Código de status da resposta:", response.status)# para fins de depuração
+            # print("Response Status Code:", response.status) #for debugging purposes
             if response.status == 200:
                  return True
             else:

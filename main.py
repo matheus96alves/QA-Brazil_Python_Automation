@@ -44,7 +44,7 @@ class TestUrbanRoutes:
         # 5 - conferir se a tarifa Comfort foi selecionada
         assert routes_page.click_comfort_active()
 
-    
+
     def test_fill_phone_number(self):
         # 1 - abrir a página do Urban Routes
         self.driver.get(data.URBAN_ROUTES_URL)
@@ -78,7 +78,7 @@ class TestUrbanRoutes:
         assert "Cartão" in routes_page.add_card_confirm()
         time.sleep(10)
         # 7 - Verificar se o código do cartão está inserido
-    
+
     def test_comment_for_driver(self):
         self.driver.get(data.URBAN_ROUTES_URL)
         routes_page = UrbanRoutesPage(self.driver)
@@ -89,7 +89,7 @@ class TestUrbanRoutes:
         time.sleep(5)
         assert routes_page.get_driver_comment() == data.COMMENT_FIELD
 
-    
+
     def test_order_blanket_and_handkerchiefs(self):
         # 1 - abrir a página do Urban Routes
         self.driver.get(data.URBAN_ROUTES_URL)
@@ -100,35 +100,27 @@ class TestUrbanRoutes:
         routes_page.order_blanket_and_handkerchiefs()
         time.sleep(5)
         assert routes_page.is_blanket_and_handkerchiefs_selected()
-    
+
     def test_order_2_ice_creams(self):
         self.driver.get(data.URBAN_ROUTES_URL)
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.enter_locations(data.ADDRESS_FROM, data.ADDRESS_TO)
         routes_page.click_taxi_option()
         routes_page.click_comfort_icon()
-        for count in range(order_ice_cream):
-            order_ice_cream = 2
-            for _ in range(2):
-                routes_page.order_2_ice_creams()
-    
+        number_of_ice_creams = 2
+        routes_page.add_ice_cream(number_of_ice_creams)
+        assert routes_page.get_amount_of_ice_cream() == 2
+
     def test_car_search_model_appears(self):
         self.driver.get(data.URBAN_ROUTES_URL)
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.enter_locations(data.ADDRESS_FROM, data.ADDRESS_TO)
         routes_page.click_taxi_option()
         routes_page.click_comfort_icon()
-        routes_page.fill_phone_number()
-        routes_page.fill_card(data.CARD_NUMBER, data.CARD_CODE)
-        routes_page.comment_for_driver(data.COMMENT_FIELD)
-        routes_page.order_blanket_and_handkerchiefs()
-        order_ice_cream = 2
-        for count in range(order_ice_cream):
-            routes_page.click_taxi_option()
-            routes_page.click_comfort_icon()
-            for _ in range(2):
-                routes_page.order_2_ice_creams()
-        assert routes_page.car_search_model_appears()
+        message = data.MESSAGE_FOR_DRIVER
+        routes_page.set_message_for_driver(message)
+        routes_page.click_order_taxi_button()
+        assert routes_page.is_order_taxi_popup()
 
     @classmethod
     def teardown_class(cls):
