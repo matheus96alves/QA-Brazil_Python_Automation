@@ -59,7 +59,6 @@ class TestUrbanRoutes:
         routes_page.fill_phone_number(data.PHONE_NUMBER)
         # 6 - Verificar se o telefone foi inserido
         assert routes_page.fill_phone_code() == data.PHONE_NUMBER
-        time.sleep(10)
 
 
     def test_fill_card(self):
@@ -76,7 +75,6 @@ class TestUrbanRoutes:
         routes_page.fill_card(data.CARD_NUMBER, data.CARD_CODE)
         # 6 - Preencher o número e o código do cartão
         assert "Cartão" in routes_page.add_card_confirm()
-        time.sleep(10)
         # 7 - Verificar se o código do cartão está inserido
 
     def test_comment_for_driver(self):
@@ -86,7 +84,6 @@ class TestUrbanRoutes:
         routes_page.click_taxi_option()
         routes_page.click_comfort_icon()
         routes_page.comment_for_driver(data.COMMENT_FIELD)
-        time.sleep(5)
         assert routes_page.get_driver_comment() == data.COMMENT_FIELD
 
 
@@ -98,7 +95,6 @@ class TestUrbanRoutes:
         routes_page.click_taxi_option()
         routes_page.click_comfort_icon()
         routes_page.order_blanket_and_handkerchiefs()
-        time.sleep(5)
         assert routes_page.is_blanket_and_handkerchiefs_selected()
 
     def test_order_2_ice_creams(self):
@@ -117,10 +113,9 @@ class TestUrbanRoutes:
         routes_page.enter_locations(data.ADDRESS_FROM, data.ADDRESS_TO)
         routes_page.click_taxi_option()
         routes_page.click_comfort_icon()
-        message = data.MESSAGE_FOR_DRIVER
-        routes_page.set_message_for_driver(message)
+        routes_page.comment_for_driver(data.COMMENT_FIELD)
         routes_page.click_order_taxi_button()
-        assert routes_page.is_order_taxi_popup()
+        assert routes_page.car_search_model_appears()
 
     @classmethod
     def teardown_class(cls):

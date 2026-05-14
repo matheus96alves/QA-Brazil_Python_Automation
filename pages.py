@@ -44,10 +44,11 @@ class UrbanRoutesPage:
         BLANKET_OPTION_INPUT = (By.XPATH, "//div[contains(text(), 'Cobertor e lençóis')]/following-sibling::div[1]/div/input")
 
         # SORVETE
-        ICE_CREAM_PLUS = (By.XPATH, '//*[@id="root"]/div/div[3]/div[3]/div[2]/div[2]/div[4]/div[2]/div[3]/div/div[1]')
+        ICE_CREAM_PLUS_BUTTON = (By.XPATH, "//div[text()='Sorvete']/following::div[contains(@class, 'counter-plus')][1]")
+        ICE_CREAM_VALUE = (By.XPATH, "//div[text()='Sorvete']/following::div[contains(@class, 'counter-value')][1]")
 
-        ORDER_BUTTON = (By.XPATH, '//*[@id="root"]/div/div[3]/div[4]/button')
-        SEARCH_MODAL = (By.XPATH, '//*[@id="root"]/div/div[5]')
+        ORDER_BUTTON = (By.XPATH, '//div[contains(@class, "smart-button")]')
+        ORDER_TIMER = (By.XPATH, '//div[contains(@class, "order-header-time")]')
 
         def __init__(self, driver):
             self.driver = driver
@@ -153,17 +154,17 @@ class UrbanRoutesPage:
                 return self.driver.find_element(*self.BLANKET_OPTION_INPUT).is_selected()
 
         def add_ice_cream(self, amount: int):
-                option_add_controls = self.driver.find_elements(*self.add_enumerable_option)
-                self.driver.execute_script("arguments[0].scrollIntoView();", option_add_controls[0])
                 for count in range(amount):
-                        option_add_controls[0].click()
+                        self._click(self.ICE_CREAM_PLUS_BUTTON)
 
         def get_amount_of_ice_cream(self):
-                return int(self.driver.find_elements(*self.amount_of_enumerable_option)[0].text)
+                return int(self._find(self.ICE_CREAM_VALUE).text.strip())
+
+        def click_order_taxi_button(self):
+                self._click(self.ORDER_BUTTON)
 
         def car_search_model_appears(self):
-                self._click(self.ORDER_BUTTON)
-                return self.wait.until(EC.visibility_of_element_located(self.SEARCH_MODAL))
+                return self._find(self.ORDER_TIMER).is_displayed()
 
 
 
