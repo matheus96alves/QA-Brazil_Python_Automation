@@ -10,16 +10,14 @@ import time
 
 class UrbanRoutesPage:
 
-        # Aqui vão os parâmetros "De" e "Para".
 
         from_field = (By.ID, 'from')
         to_field = (By.ID, 'to')
 
-        # Selecionar tarifa e chamar taxi
         taxi_option_locator = (By.XPATH, '//button[contains(text(),"Chamar")]')
         comfort_icon_locator = (By.XPATH, '//img[@src="/static/media/kids.075fd8d4.svg"]')
         comfort_active = (By.XPATH, '//*[@id="root"]/div/div[3]/div[3]/div[2]/div[1]/div[5]')
-        # TELEFONE
+
         ADD_PHONE = (By.CLASS_NAME, "np-button")
         PHONE_FIELD = (By.ID, "phone")
         NEXT_BUTTON = (By.XPATH, '//*[@id="root"]/div/div[1]/div[2]/div[1]/form/div[2]/button')
@@ -27,7 +25,7 @@ class UrbanRoutesPage:
         CONFIRM_BUTTON = (By.XPATH, '//*[@id="root"]/div/div[1]/div[2]/div[2]/form/div[2]/button[1]')
         NUMBER_FINISH = (By.CSS_SELECTOR, '.np-text')
 
-        # CARTÃO
+
         ADD_PAYMENT_METHOD = (By.CSS_SELECTOR, '.pp-button.filled')
         ADD_CARD = (By.CSS_SELECTOR, '.pp-plus')
         NUMBER_CARD = (By.ID, 'number')
@@ -36,10 +34,9 @@ class UrbanRoutesPage:
         CLOSE_BUTTON_CARD = (By.CSS_SELECTOR, '.payment-picker.open .close-button')
         CONFIRM_CARD = (By.CSS_SELECTOR, '.pp-value-text')
 
-        # COMENTÁRIO
+
         COMMENT_FIELD = (By.ID, "comment")
 
-        # COBERTOR
         BLANKET_OPTION = (By.XPATH, "//div[contains(text(), 'Cobertor e lençóis')]/following-sibling::div[1]/div/span")
         BLANKET_OPTION_INPUT = (By.XPATH, "//div[contains(text(), 'Cobertor e lençóis')]/following-sibling::div[1]/div/input")
 
